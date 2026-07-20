@@ -74,6 +74,7 @@ npm run preview    # serve dist/ locally
 
 ## Gotchas
 
+- **GitHub Pages subpath (bit us once, 2026-07-21):** the site deploys to `/federal-proposal-editor-portfolio/`. `vite.config.ts` must keep `base: '/federal-proposal-editor-portfolio/'` and `main.tsx` must keep `BrowserRouter basename={import.meta.env.BASE_URL}` — without the basename, no route matches the subpath and the page renders blank (fixed in commit `ad8c518`). If the repo is ever renamed, change both.
 - **Kimi Work preview rule (client instruction):** after editing, finish with exactly one Markdown link `[Federal Proposal Editor](http://localhost:7100/)` preceded by the absolute project root as an inline code span. Kimi Work owns the dev-server lifecycle and remaps the port. **Never leave `npm run dev` running** — no `nohup`, no trailing `&`, stop any validation server before the final reply.
 - **Build runs `tsc -b` first** — unused imports/vars fail the build. Keep TS clean.
 - **Don't edit `src/components/ui/`** unless intentionally adopting a shadcn component; the custom sections are plain Tailwind by design.
